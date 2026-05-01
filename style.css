@@ -1,0 +1,126 @@
+/* ভ্যারিয়েবল ব্যবহার করা হয়েছে সহজে কালার পরিবর্তনের জন্য */
+:root {
+    --primary-color: #2c3e50;
+    --accent-color: #3498db;
+    --text-color: #333;
+    --bg-color: #f8f9fa;
+    --card-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+* {
+    box-sizing: border-box; /* এলিমেন্টের সাইজ ঠিক রাখার জন্য */
+}
+
+body {
+    font-family: 'Inter', 'Segoe UI', Roboto, sans-serif; /* আধুনিক ফন্ট */
+    margin: 0;
+    line-height: 1.6;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+}
+
+/* হেডার সেকশন */
+header {
+    background: linear-gradient(135deg, #2c3e50, #000); /* গ্রেডিয়েন্ট লুক */
+    color: white;
+    padding: 60px 20px;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 3rem;
+    letter-spacing: 1px;
+}
+
+/* গ্যালারি গ্রিড - আধুনিক অটো-ফিট লেআউট */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 25px;
+    padding: 40px 20px;
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+/* ছবির কার্ড স্টাইল */
+.photo-card {
+    background: white;
+    border-radius: 15px; /* আরও রাউন্ডেড কর্নার */
+    overflow: hidden;
+    box-shadow: var(--card-shadow);
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    position: relative;
+}
+
+/* হোভার ইফেক্ট */
+.photo-card:hover {
+    transform: translateY(-10px); /* উপরের দিকে উঠে আসবে */
+    box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+}
+
+.photo-card img {
+    width: 100%;
+    height: 250px; /* ফিক্সড হাইট দিলে গ্রিড সমান দেখাবে */
+    object-fit: cover; /* ছবি চ্যাপ্টা হবে না */
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.photo-card:hover img {
+    transform: scale(1.1); /* জুম ইন ইফেক্ট */
+}
+
+/* ক্যাপশন স্টাইল */
+.caption {
+    padding: 20px;
+    text-align: center;
+    font-size: 1.1rem;
+    background: white;
+    position: relative;
+    z-index: 1;
+}
+
+footer {
+    background: var(--primary-color);
+    color: rgba(255,255,255,0.8);
+    padding: 30px;
+    text-align: center;
+    margin-top: 50px;
+    font-size: 0.9rem;
+}
+/* পপআপ ব্যাকগ্রাউন্ড */
+.popup {
+    display: none; 
+    position: fixed; 
+    z-index: 1000; 
+    left: 0; top: 0;
+    width: 100%; height: 100%;
+    background-color: rgba(0,0,0,0.9);
+}
+
+/* বড় ছবি */
+.popup-content {
+    margin: auto;
+    display: block;
+    width: 80%;
+    max-width: 700px;
+    margin-top: 5%;
+}
+
+/* বন্ধ করার বাটন (X) */
+.close {
+    position: absolute;
+    top: 20px; right: 35px;
+    color: white;
+    font-size: 40px;
+    cursor: pointer;
+}
+img {
+  transition: transform 0.2s; /* হালকা অ্যানিমেশন */
+}
+
+img:hover {
+  transform: scale(1.05); /* মাউস নিলে ছবি সামান্য বড় হবে */
+  cursor: pointer;
+}
